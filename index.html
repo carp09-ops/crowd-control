@@ -125,7 +125,7 @@
   <div class="crowdLine"><span><span class="dot" id="liveDot"></span><span id="crowdCount">1 in the room</span></span><span id="connText">Live via Supabase</span></div>
 
   <div class="timerWrap"><div id="timerBar"></div></div>
-  <div class="timerMeta"><span>NEXT MOVE IN <span id="timerText">4.0</span>s</span><span id="voteTotal">0 votes this round</span></div>
+  <div class="timerMeta"><span>NEXT MOVE IN <span id="timerText">8.0</span>s</span><span id="voteTotal">0 votes this round</span></div>
 
   <div class="pbp"><div class="pbpIcon">🔐</div><div><div id="pbpText">Locked in. The crowd has the run of the room.</div><div id="pbpSub">Vote now — majority acts. Ties go to the first option listed.</div></div></div>
 
@@ -222,7 +222,7 @@
 
   <div class="foot"><button id="copyBtn">🔗 Copy invite link</button><button id="soundBtn">🔊 Sound on</button></div>
   <div class="status" id="statusLine">Connecting to the vault…</div>
-  <p class="howto">Everyone with this link is locked in the same room. Rounds are 4 seconds. The alarm climbs +1 every round (faster on higher levels), +3 for a wrong clock time, +8 for a wrong code, +10 for kicking the door. At 100% the guards arrive and the run resets. No votes? The room freezes and the alarm still climbs.</p>
+  <p class="howto">Everyone with this link is locked in the same room. Rounds are 8 seconds. The alarm climbs +2 every round (faster on higher levels), +3 for a wrong clock time, +8 for a wrong code, +10 for kicking the door. At 100% the guards arrive and the run resets. No votes? The room freezes and the alarm still climbs.</p>
 </div>
 
 <div id="joinOverlay"><div class="joinCard"><div style="font-size:36px">🔐👥</div><h1>You're locked in.<br/>Together.</h1><p>You're locked in together. Everyone votes. Majority acts. Escape before the alarm fills.</p><button id="joinBtn">TAP TO ENTER THE VAULT</button><p style="font-size:12px;margin-top:10px">Room: <b id="joinRoom">esc-lobby</b> • Sound starts after you tap</p></div></div>
@@ -231,7 +231,7 @@
 const SUPABASE_URL = "https://byenidxnyuqzrcrbwihm.supabase.co/rest/v1";
 const ANON_KEY = "sb_publishable_TlJTktsyhLGDZ43NmOViDA_ueesX7QI";
 const HEADERS = { "apikey": ANON_KEY, "Authorization": "Bearer "+ANON_KEY, "Content-Type":"application/json" };
-const ROUND_MS = 4000;
+const ROUND_MS = 8000;
 
 function sanitizeRoom(r){ if(!r) return "lobby"; r = (""+r).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,24); return r||"lobby"; }
 const params = new URLSearchParams(location.search);
@@ -381,7 +381,7 @@ function computeNextState(prev, winnerId, roundNum, voteCounts){
   s.lastAction = winnerId; s.voteCounts = voteCounts; s.tone = "neutral";
   const f = s.flags = s.flags||{}; s.inv = s.inv||[];
   const pz = derivePuzzle(s.seed);
-  const baseTick = 1 + Math.floor(((s.level||1)-1)/2);
+  const baseTick = 2 + Math.floor(((s.level||1)-1)/2);
   let extra = 0;
 
   if((f.keypadLock||0)>0 && winnerId!=="kick_door"){ f.keypadLock = Math.max(0,(f.keypadLock||0)-1); }
